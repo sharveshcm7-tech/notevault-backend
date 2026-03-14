@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: notevault-backend
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 2 --bind 0.0.0.0:$PORT
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: FRONTEND_URL
+        value: https://notevault.vercel.app   # replace with your Vercel URL after deploying frontend
+    healthCheckPath: /api/auth/me
